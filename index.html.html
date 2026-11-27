@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Wedding films and cinematic video portfolio">
+<title>Cineora Films | Wedding & Cinematic Stories</title>
+<style>
+:root{--bg:#0b0b0b;--panel:#151515;--gold:#d7b77b;--text:#f6f1e8;--muted:#b5aea2;--line:#302c25}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}
+header{position:absolute;z-index:3;top:0;width:100%;border-bottom:1px solid #ffffff20}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font:22px Georgia,serif;letter-spacing:2px}.brand b{color:var(--gold);font-weight:400}nav{display:flex;gap:25px;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#eee}.nav a:hover{color:var(--gold)}
+.hero{min-height:680px;height:92vh;max-height:850px;display:flex;align-items:center;background:linear-gradient(90deg,#050505 0%,#050505df 42%,#05050530 100%),linear-gradient(0deg,#0b0b0b,transparent 35%),url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1900&q=85') center/cover}.hero-copy{padding-top:75px;max-width:680px}.eyebrow,.kicker{color:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase}.hero h1{font:clamp(48px,8vw,92px)/.98 Georgia,serif;font-weight:400;margin:23px 0}.hero h1 em{color:var(--gold);font-weight:400}.hero p,.intro{color:var(--muted);line-height:1.85;font-size:14px;max-width:560px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;padding:14px 21px;border:1px solid var(--gold);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}.btn.gold{background:var(--gold);color:#111}.btn:hover{filter:brightness(1.12)}
+section{padding:88px 0}.title{font:clamp(34px,5vw,55px)/1.1 Georgia,serif;font-weight:400;margin:14px 0}.goldtxt{color:var(--gold)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.about-img{min-height:400px;background:url('https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=85') center/cover}
+.work{background:#111}.work-head{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:30px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.project{background:var(--panel);border:1px solid var(--line)}.thumb{height:235px;background:#242424 center/cover;display:flex;align-items:center;justify-content:center}.thumb span{font-size:35px;text-shadow:0 2px 15px #000}.project-body{padding:19px}.project small{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:9px}.project h3{font:23px Georgia,serif;font-weight:400;margin:9px 0}.project p{color:var(--muted);font-size:12px;line-height:1.6}.project a{color:var(--gold);font-size:11px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}.service{background:var(--bg);padding:27px}.service strong{color:var(--gold);font:italic 20px Georgia,serif}.service h3{font:22px Georgia,serif;font-weight:400}.service p{font-size:12px;color:var(--muted);line-height:1.7}
+.banner{background:linear-gradient(#070707b8,#070707d9),url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=85') center/cover;text-align:center}.banner blockquote{font:clamp(28px,4vw,45px)/1.25 Georgia,serif;max-width:820px;margin:20px auto}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}.contact-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.contact-links a{border:1px solid var(--line);padding:12px 16px;font-size:11px}.contact-links a:hover{border-color:var(--gold);color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:10px;letter-spacing:1px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+#editBar{position:fixed;z-index:10;right:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.editbtn{background:var(--gold);color:#111;border:0;padding:12px 15px;font-weight:bold;cursor:pointer;border-radius:3px;box-shadow:0 4px 20px #0008}.editbtn.dark{background:#222;color:white;border:1px solid #777}
+#editor{display:none;position:fixed;z-index:20;inset:0;background:#000b;overflow:auto;padding:22px}.editor-box{max-width:760px;margin:20px auto;background:#141414;border:1px solid #555;padding:24px}.editor-box h2{font:30px Georgia,serif;margin-top:0}.editor-box label{display:block;color:var(--gold);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin:15px 0 6px}.editor-box input,.editor-box textarea{width:100%;padding:11px;background:#090909;color:white;border:1px solid #444;font:14px Arial}.editor-box textarea{min-height:75px}.editor-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.hint{font-size:12px;color:#aaa;line-height:1.6}.hidden{display:none!important}
+@media(max-width:720px){nav{gap:11px;font-size:9px}.nav{height:68px}.brand{font-size:17px}.hero{min-height:620px;background-position:60% center}.about-grid,.contact-grid{grid-template-columns:1fr;gap:28px}.about-img{min-height:300px}.cards{grid-template-columns:1fr}.thumb{height:230px}.services{grid-template-columns:1fr}.work-head{display:block}section{padding:68px 0}#editBar{left:10px;right:10px;bottom:10px}.editbtn{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#"><span id="brandName">CINEORA</span> <b id="brandSuffix">FILMS</b></a><nav><a href="#about">About</a><a href="#work">Portfolio</a><a href="#services">Services</a><a href="#contact">Contact</a></nav></div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-copy"><div class="eyebrow" id="heroEyebrow">Wedding Films · Cinematic Stories</div><h1 id="heroTitle">Stories worth<br><em>feeling.</em></h1><p id="heroText">We turn real moments into timeless films. Every frame is crafted with care, emotion and a cinematic eye.</p><div class="actions"><a class="btn gold" href="#work">Explore Portfolio</a><a class="btn" id="heroContact" href="#contact">Book Your Date</a></div></div></section>
+<section id="about"><div class="wrap about-grid"><div><div class="kicker">A little about us</div><h2 class="title" id="aboutTitle">More than a video.<br><span class="goldtxt">A memory that moves.</span></h2><p class="intro" id="aboutText">We create wedding films and cinematic videos focused on honest emotions, beautiful details and storytelling that feels personal. Our goal is to make you relive the feeling every time you press play.</p><a class="btn" href="#contact">Let's Create Together</a></div><div class="about-img" id="aboutImage"></div></div></section>
+<section class="work" id="work"><div class="wrap"><div class="work-head"><div><div class="kicker">Selected work</div><h2 class="title">Films that stay with you.</h2></div><p class="intro">A selection of stories we've had the joy of capturing.</p></div><div class="cards" id="projects"></div><p class="hint" style="margin-top:18px">Tip: Add your YouTube or Vimeo video links using the Edit Website button.</p></div></section>
+<section id="services"><div class="wrap"><div class="kicker">What we create</div><h2 class="title">Our services.</h2><p class="intro">Thoughtful visuals, cinematic editing and storytelling tailored to your occasion.</p><div class="services" id="servicesList"></div></div></section>
+<section class="banner"><div class="wrap"><div class="kicker">The feeling matters</div><blockquote id="quoteText">“The best films don't just show how it looked. They bring back how it felt.”</blockquote><div class="kicker">Made with emotion · Crafted with purpose</div></div></section>
+<section id="contact"><div class="wrap contact-grid"><div><div class="kicker">Let's talk</div><h2 class="title" id="contactTitle">Your story starts here.</h2><p class="intro" id="contactText">Planning a wedding, a special event or a cinematic project? Get in touch and let's discuss your story.</p><div class="contact-links" id="socialLinks"></div></div><div><div class="kicker">Start a project</div><h2 class="title" style="font-size:30px">Let's make something beautiful.</h2><p class="intro">For bookings and enquiries, contact us through Facebook or WhatsApp.</p><div class="actions"><a class="btn gold" id="bookButton" href="#" target="_blank" rel="noopener">Message Us</a></div></div></div></section>
+</main>
+<footer><div class="wrap foot"><span id="footerBrand">CINEORA FILMS</span><span>© <span id="year"></span> · ALL RIGHTS RESERVED</span></div></footer>
+<div id="editBar"><button class="editbtn" onclick="openEditor()">✎ EDIT WEBSITE</button><button class="editbtn dark" onclick="window.print()">PRINT / PDF</button></div>
+<div id="editor"><div class="editor-box"><h2>Customize your website</h2><p class="hint">Change the text, links, services and portfolio below. Click “Save & Preview” to see your changes. Then click “Download Updated Website” to save a new HTML file and upload it to your free hosting.</p>
+<label>Brand name</label><input id="eBrand" placeholder="Your brand name">
+<label>Small heading / tagline</label><input id="eEyebrow">
+<label>Hero heading (use | for line break)</label><input id="eHeroTitle">
+<label>Hero description</label><textarea id="eHeroText"></textarea>
+<label>About section text</label><textarea id="eAboutText"></textarea>
+<label>Contact section text</label><textarea id="eContactText"></textarea>
+<label>Facebook page URL</label><input id="eFacebook" placeholder="https://facebook.com/yourpage">
+<label>Instagram URL</label><input id="eInstagram" placeholder="https://instagram.com/yourname">
+<label>YouTube channel URL</label><input id="eYoutube" placeholder="https://youtube.com/@yourchannel">
+<label>WhatsApp number (with country code, digits only)</label><input id="eWhatsapp" placeholder="8801XXXXXXXXX">
+<label>Portfolio projects (one per line: Title | Category | Image URL | YouTube/Vimeo URL)</label><textarea id="eProjects" style="min-height:150px"></textarea>
+<p class="hint">Use a direct image URL for each project cover. You can copy an image URL from your image hosting service. For a video link, paste the full YouTube/Vimeo URL. Keep one project per line.</p>
+<label>Services (one per line: Service name | Short description)</label><textarea id="eServices" style="min-height:110px"></textarea>
+<div class="editor-actions"><button class="editbtn" onclick="savePreview()">Save & Preview</button><button class="editbtn" onclick="downloadSite()">Download Updated Website</button><button class="editbtn dark" onclick="closeEditor()">Close</button></div>
+<p class="hint" id="saveNote"></p></div></div>
+<script>
+const defaults={
+brand:"CINEORA FILMS",eyebrow:"Wedding Films · Cinematic Stories",heroTitle:"Stories worth|feeling.",heroText:"We turn real moments into timeless films. Every frame is crafted with care, emotion and a cinematic eye.",
+aboutText:"We create wedding films and cinematic videos focused on honest emotions, beautiful details and storytelling that feels personal. Our goal is to make you relive the feeling every time you press play.",
+contactText:"Planning a wedding, a special event or a cinematic project? Get in touch and let's discuss your story.",
+facebook:"https://facebook.com/",instagram:"",youtube:"",whatsapp:"",
+projects:[
+["The Wedding Story","Wedding Film","https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=900&q=80",""],
+["Forever Begins","Cinematic Highlight","https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",""],
+["Before The Vows","Pre-wedding Film","https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=80",""]
+],
+services:[
+["Wedding Films","Emotional wedding highlights and story-driven films that preserve meaningful moments."],
+["Cinematic Highlights","Beautifully paced short films with music, colour and detail."],
+["Pre-wedding Films","Creative couple films that capture your chemistry and story."],
+["Event Films","Elegant coverage for holud, receptions, engagements and celebrations."],
+["Social Media Reels","Vertical edits and short-form cinematic content made for sharing."],
+["Professional Editing","Editing, colour grading, sound design and finishing for your footage."]
+]};
+let data=structuredClone(defaults);
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeUrl(s){try{let u=new URL(s);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch{return "#"}}
+function render(){
+let parts=(data.brand||"YOUR BRAND").trim().split(/\s+/);document.getElementById("brandName").textContent=parts.slice(0,-1).join(" ")||parts[0]||"YOUR";document.getElementById("brandSuffix").textContent=parts.length>1?parts.at(-1):"FILMS";
+document.getElementById("footerBrand").textContent=data.brand;document.title=data.brand+" | Wedding & Cinematic Stories";
+document.getElementById("heroEyebrow").textContent=data.eyebrow;
+document.getElementById("heroTitle").innerHTML=esc(data.heroTitle).replace(/\|/g,"<br>").replace(/(feeling\.|stories\.)/i,"<em>$1</em>");
+document.getElementById("heroText").textContent=data.heroText;document.getElementById("aboutText").textContent=data.aboutText;document.getElementById("contactText").textContent=data.contactText;
+document.getElementById("projects").innerHTML=data.projects.map(p=>`<article class="project"><div class="thumb" style="background-image:url('${esc(p[2]||"")}')">${p[3]?"<span>▶</span>":""}</div><div class="project-body"><small>${esc(p[1])}</small><h3>${esc(p[0])}</h3>${p[3]?`<a href="${safeUrl(p[3])}" target="_blank" rel="noopener">Watch film ↗</a>`:"<p>Add your video link in Edit Website.</p>"}</div></article>`).join("");
+document.getElementById("servicesList").innerHTML=data.services.map((s,i)=>`<div class="service"><strong>${String(i+1).padStart(2,"0")}</strong><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join("");
+let links=[];if(data.facebook)links.push(`<a href="${safeUrl(data.facebook)}" target="_blank" rel="noopener">Facebook ↗</a>`);if(data.instagram)links.push(`<a href="${safeUrl(data.instagram)}" target="_blank" rel="noopener">Instagram ↗</a>`);if(data.youtube)links.push(`<a href="${safeUrl(data.youtube)}" target="_blank" rel="noopener">YouTube ↗</a>`);if(data.whatsapp)links.push(`<a href="https://wa.me/${esc(data.whatsapp.replace(/\D/g,''))}" target="_blank" rel="noopener">WhatsApp ↗</a>`);
+document.getElementById("socialLinks").innerHTML=links.join("")||"<span class='intro'>Add your social links in Edit Website.</span>";
+document.getElementById("bookButton").href=data.whatsapp?"https://wa.me/"+data.whatsapp.replace(/\D/g,""):safeUrl(data.facebook);
+document.getElementById("year").textContent=new Date().getFullYear();
+}
+function openEditor(){
+document.getElementById("editor").style.display="block";
+document.getElementById("eBrand").value=data.brand;document.getElementById("eEyebrow").value=data.eyebrow;document.getElementById("eHeroTitle").value=data.heroTitle;document.getElementById("eHeroText").value=data.heroText;document.getElementById("eAboutText").value=data.aboutText;document.getElementById("eContactText").value=data.contactText;document.getElementById("eFacebook").value=data.facebook;document.getElementById("eInstagram").value=data.instagram;document.getElementById("eYoutube").value=data.youtube;document.getElementById("eWhatsapp").value=data.whatsapp;document.getElementById("eProjects").value=data.projects.map(p=>p.join(" | ")).join("\n");document.getElementById("eServices").value=data.services.map(s=>s.join(" | ")).join("\n");
+}
+function closeEditor(){document.getElementById("editor").style.display="none"}
+function collect(){let val=id=>document.getElementById(id).value.trim();let lines=t=>t.split("\n").map(x=>x.split("|").map(v=>v.trim())).filter(x=>x[0]);let projects=lines(val("eProjects")).map(p=>[p[0]||"",p[1]||"Project",p[2]||"",p[3]||""]);let services=lines(val("eServices")).map(s=>[s[0]||"",s[1]||""]);return {brand:val("eBrand")||"YOUR BRAND",eyebrow:val("eEyebrow"),heroTitle:val("eHeroTitle"),heroText:val("eHeroText"),aboutText:val("eAboutText"),contactText:val("eContactText"),facebook:val("eFacebook"),instagram:val("eInstagram"),youtube:val("eYoutube"),whatsapp:val("eWhatsapp"),projects,services}}
+function savePreview(){data=collect();render();document.getElementById("saveNote").textContent="Preview updated. Download the updated website to keep these changes in a new file."}
+function downloadSite(){
+savePreview();
+let source="<!doctype html>\n"+document.documentElement.outerHTML;
+source=source.replace("let data=structuredClone(defaults);","let data="+JSON.stringify(data)+";");
+let blob=new Blob([source],{type:"text/html"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="index.html";a.click();URL.revokeObjectURL(a.href);
+document.getElementById("saveNote").textContent="Downloaded index.html. Upload this file to your website hosting to publish your latest changes.";
+}
+render();
+</script>
+</body></html>
