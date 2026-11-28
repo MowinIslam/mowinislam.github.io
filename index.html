@@ -32,7 +32,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 </main>
 <footer><div class="wrap foot"><span id="footerBrand">EDITED BY MOWIN</span><span>© <span id="year">2026</span> · ALL RIGHTS RESERVED</span></div></footer>
 <div id="editBar"><button class="editbtn" onclick="openEditor()">✎ EDIT WEBSITE</button><button class="editbtn dark" onclick="window.print()">PRINT / PDF</button></div>
-<div id="editor" style="display: block;"><div class="editor-box"><h2>Customize your website</h2><p class="hint">Change the text, links, services and portfolio below. Click “Save &amp; Preview” to see your changes. Then click “Download Updated Website” to save a new HTML file and upload it to your free hosting.</p>
+<div id="editor"><div class="editor-box"><h2>Customize your website</h2><p class="hint">Change the text, links, services and portfolio below. Click “Save &amp; Preview” to see your changes. Then click “Download Updated Website” to save a new HTML file and upload it to your free hosting.</p>
 <label>Brand name</label><input id="eBrand" placeholder="Your brand name">
 <label>Small heading / tagline</label><input id="eEyebrow">
 <label>Hero heading (use | for line break)</label><input id="eHeroTitle">
@@ -94,14 +94,19 @@ document.getElementById("eBrand").value=data.brand;document.getElementById("eEye
 function closeEditor(){document.getElementById("editor").style.display="none"}
 function collect(){let val=id=>document.getElementById(id).value.trim();let lines=t=>t.split("\n").map(x=>x.split("|").map(v=>v.trim())).filter(x=>x[0]);let projects=lines(val("eProjects")).map(p=>[p[0]||"",p[1]||"Project",p[2]||"",p[3]||""]);let services=lines(val("eServices")).map(s=>[s[0]||"",s[1]||""]);return {brand:val("eBrand")||"YOUR BRAND",eyebrow:val("eEyebrow"),heroTitle:val("eHeroTitle"),heroText:val("eHeroText"),aboutText:val("eAboutText"),contactText:val("eContactText"),facebook:val("eFacebook"),instagram:val("eInstagram"),youtube:val("eYoutube"),whatsapp:val("eWhatsapp"),projects,services}}
 function savePreview(){data=collect();render();document.getElementById("saveNote").textContent="Preview updated. Download the updated website to keep these changes in a new file."}
+
 function downloadSite(){
 savePreview();
+let editor=document.getElementById("editor");
+let oldDisplay=editor.style.display;
+editor.style.display="none";
 let source="<!doctype html>\n"+document.documentElement.outerHTML;
 source=source.replace("let data=structuredClone(defaults);","let data="+JSON.stringify(data)+";");
-let blob=new Blob([source],{type:"text/html"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="index.html";a.click();URL.revokeObjectURL(a.href);
+let blob=new Blob([source],{type:"text/html"}),a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="index.html";
+a.click();
+URL.revokeObjectURL(a.href);
+editor.style.display=oldDisplay;
 document.getElementById("saveNote").textContent="Downloaded index.html. Upload this file to your website hosting to publish your latest changes.";
 }
-render();
-</script>
-
-</body></html>
